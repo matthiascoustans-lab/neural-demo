@@ -130,7 +130,7 @@ html.lite .mx-f:hover,html.lite .mx-i:hover{background:rgba(0,0,0,.035)}html.lit
 .t-dots{display:flex;gap:4px;flex-wrap:wrap;min-width:0}.t-dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.22)}.t-dots i.on{background:var(--a2);width:16px;border-radius:4px}
 .t-btns{display:flex;gap:8px;flex:0 0 auto}.t-box .btn{padding:10px 16px;font-size:14px}
 html.lite .t-box{background:#fff;color:#1d1d1f;border-color:rgba(0,0,0,.1);box-shadow:0 24px 60px rgba(0,0,0,.18)}html.lite .t-box p{color:#515154}html.lite .t-x{color:#86868b}html.lite .t-dots i{background:rgba(0,0,0,.15)}
-@media(max-width:699px){.t-box:not(.mid){left:12px!important;right:12px;top:auto!important;bottom:12px;width:auto;max-height:52vh;overflow:auto}.t-box h3{font-size:19px}.t-box p{font-size:14px}}
+@media(max-width:699px){.t-box:not(.mid){left:12px!important;right:12px;top:auto!important;bottom:12px;width:auto;max-height:52vh;overflow:auto}.t-box.up:not(.mid){top:12px!important;bottom:auto}.t-box h3{font-size:19px}.t-box p{font-size:14px}}
 @media(prefers-reduced-motion:reduce){.t-spot,.t-box{transition:none}}
 .demo-tag{font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;background:rgba(var(--a-rgb),.18);color:var(--a2);white-space:nowrap}
 .card[data-t="Nova B2B"]{display:none!important}
@@ -2146,9 +2146,9 @@ var TOUR=[
  {co:'halo',v:'vue',t:'#hTitle',pad:16,h:'Le résumé du jour',b:'Une phrase qui dit l’essentiel : l’argent en banque et le nombre d’urgences. Elle se recalcule à chaque action.\n\nDerrière, la constellation : chaque point est un client ou un sujet. Rouge : urgent. Orange : à suivre. Vert : réglé. Touche un point pour ouvrir sa fiche.'},
  {co:'halo',v:'vue',t:'#kpis',h:'Les chiffres qui comptent',b:'Trésorerie, compte à terme, factures à encaisser et à émettre.\n\nLes cartes « À encaisser » et « À facturer » sont cliquables : elles t’emmènent directement sur les factures concernées.'},
  {co:'halo',v:'vue',t:'.card[data-t="Priorités"]',h:'Ta liste du jour',b:'Les tâches, de la plus urgente à la moins pressée. Coche quand c’est fait : c’est enregistré.\n\n« Relancer » ou « Envoyer la facture » se cochent toutes seules dès que la facture correspondante avance.'},
- {co:'halo',v:'vue',t:'.card[data-t="Factures"]',h:'À toi de jouer',b:'Chaque facture a son bouton : « Marquer envoyée », puis « Marquer payée ».\n\nEssaie maintenant sur la facture en retard de Yacht Club du Cap · Horizon. Puis remonte en haut de la page : le titre, les chiffres, la constellation et les priorités ont suivi. « Annuler » remet tout comme avant.',wait:true},
+ {co:'halo',v:'vue',t:function(){var c=document.querySelector('.card[data-t="Factures"]');if(!c)return null;var l=c.querySelectorAll('li'),i;for(i=0;i<l.length;i++)if(l[i].textContent.indexOf('FA-2026-10-009')>=0)return l[i];for(i=0;i<l.length;i++)if(/Yacht Club du Cap/.test(l[i].textContent)&&l[i].querySelector('button'))return l[i];return c},pad:10,h:'À toi de jouer',b:'Chaque facture a son bouton : « Marquer envoyée », puis « Marquer payée ».\n\nEssaie maintenant sur la facture en retard de Yacht Club du Cap · Horizon. Puis remonte en haut de la page : le titre, les chiffres, la constellation et les priorités ont suivi. « Annuler » remet tout comme avant.',wait:true},
  {co:'halo',v:'mails',t:'#mx',h:'Ta boîte mail, déjà triée',b:'L’organisation de Gmail : des dossiers à gauche, la liste au milieu, la lecture à droite. Les mails non lus sont en gras.\n\n« Réponses prêtes » contient les mails que Claude a déjà préparés pour toi : tu relis, tu valides.'},
- {co:'halo',v:'mails',t:'#mlView',h:'Répondre en un clic',b:'Ouvre un mail, puis touche une réponse rapide comme « Ok, c’est noté, merci ». Claude rédige la réponse dans le ton du fil. Tu corriges si besoin, puis tu la ranges dans tes brouillons.\n\nRien ne part sans toi. Dans cette démo, aucun mail n’est envoyé.',pre:function(){var b=document.querySelector('.mx-f:nth-child(2)');if(b)b.click();return twait(500).then(function(){var i=document.querySelector('.mx-i');if(i)i.click();return twait(500)})}},
+ {co:'halo',v:'mails',t:function(){return document.querySelector('#mlView .ml-rep')||document.querySelector('#mlView')},pad:10,h:'Répondre en un clic',b:'Ouvre un mail, puis touche une réponse rapide comme « Ok, c’est noté, merci ». Claude rédige la réponse dans le ton du fil. Tu corriges si besoin, puis tu la ranges dans tes brouillons.\n\nRien ne part sans toi. Dans cette démo, aucun mail n’est envoyé.',pre:function(){var b=document.querySelector('.mx-f:nth-child(2)');if(b)b.click();return twait(500).then(function(){var i=document.querySelector('.mx-i');if(i)i.click();return twait(500)})}},
  {co:'halo',v:'classeur',t:'#depCard',h:'Dépose un document, Neural fait le reste',b:'Facture, relevé de banque, preuve de virement : glisse le PDF ici. Claude le lit, le range au bon endroit et met à jour ce qui doit l’être (facture payée, solde à régler, alerte sur l’accueil).\n\nSi le document est déjà dans le classeur, Neural te le signale avant de le ranger une deuxième fois.'},
  {co:'halo',v:'objectifs',t:'#goals',h:'Des objectifs qui se mettent à jour',b:'Chiffre d’affaires, retards clients, factures envoyées : chaque objectif se calcule à partir de tes vraies données.\n\nTape ta propre cible dans la case, la jauge se recalcule.'},
  {co:'nova',v:'vue',t:'#tabs',h:'La marque, en direct',b:'Côté Nova, même logique avec les outils d’une marque : la boutique en ligne, la pub Meta en direct (budget du jour, dépense jour par jour), le stock, les clients pros et les ambassadeurs.\n\nChaque onglet regroupe un sujet.'},
@@ -2159,28 +2159,35 @@ var TOUR=[
  {co:'halo',v:'vue',t:'#fab',h:'Une question ? Demande à Claude',b:'Ce bouton est partout. Tu poses une question sur tes chiffres en langage normal, Claude répond avec tes données.'},
  {co:'halo',v:'vue',t:null,h:'À toi',b:'Tu as fait le tour. Explore librement : rien de ce que tu fais ici ne sort de la démo.\n\nLe bouton « Visite guidée », en haut, relance la visite quand tu veux.',last:true}];
 var TI=-1,TBOX=null,TSPOT=null,TOK=0;
+function tres(st){var t=st.t,g=null;if(typeof t==='function'){try{g=t()}catch(e){g=null}}else if(t)g=document.querySelector(t);if(g&&!g.getClientRects().length)g=null;return g}
 function twait(ms){return new Promise(function(r){setTimeout(r,ms)})}
 function tnav(st){var h=st.co==='origine'?'origine':st.co+'-'+st.v;if(location.hash.slice(1)!==h){location.hash=h;return twait(750)}return twait(80)}
 function tourStart(){try{localStorage.setItem('neural.demo.tour','1')}catch(e){}if(!TBOX){TSPOT=el('div','t-spot');TBOX=el('div','t-box');TBOX.setAttribute('role','dialog');TBOX.setAttribute('aria-modal','false');TBOX.setAttribute('aria-labelledby','tH');document.body.appendChild(TSPOT);document.body.appendChild(TBOX);
     window.addEventListener('resize',tplace);window.addEventListener('scroll',tplace,{passive:true});document.addEventListener('keydown',function(e){if(TI<0)return;if(e.key==='Escape')tourEnd();else if(e.key==='ArrowRight')tstep(TI+1);else if(e.key==='ArrowLeft'&&TI>0)tstep(TI-1)})}
+  if(!window._tiv)window._tiv=setInterval(function(){if(TI<0||!TBOX||!TBOX.classList.contains('on'))return;var g=TBOX._tg;if(TOUR[TI].t&&(!g||!g.isConnected||!g.getClientRects().length)){TBOX._tg=tres(TOUR[TI])}tplace()},350);
   document.documentElement.classList.add('touring');var gt=document.getElementById('gate');if(gt)gt.classList.add('off');tstep(0)}
 function tourEnd(){TI=-1;TOK++;document.documentElement.classList.remove('touring');if(TBOX){TBOX.classList.remove('on');TSPOT.classList.remove('on')}}
 function tstep(i){if(i>=TOUR.length)return tourEnd();if(i<0)i=0;TI=i;var k=++TOK,st=TOUR[i];TBOX.classList.remove('on');TSPOT.classList.remove('on');
-  tnav(st).then(function(){return st.pre?st.pre():null}).then(function(){if(k!==TOK)return;var tg=st.t?document.querySelector(st.t):null;if(tg&&!tg.getClientRects().length)tg=null;TBOX._tg=tg;
-    if(tg){var R=tg.getBoundingClientRect(),hdr=innerWidth<700?150:96;if(st.top||getComputedStyle(tg).position==='fixed'||tg.closest('.top'))window.scrollTo(0,0);else if(R.height>innerHeight-hdr-40)window.scrollTo(0,Math.max(0,R.top+scrollY-hdr-12));else window.scrollTo(0,Math.max(0,R.top+scrollY-hdr-(innerHeight-hdr-R.height)/2))}
+  tnav(st).then(function(){return st.pre?st.pre():null}).then(function(){if(k!==TOK)return;var tg=tres(st);TBOX._tg=tg;TBOX.classList.remove('up');
     TBOX.textContent='';var top=el('div','t-top');top.appendChild(el('span','t-n',(i+1)+' / '+TOUR.length));var x=el('button','t-x','Quitter');x.type='button';x.addEventListener('click',tourEnd);top.appendChild(x);TBOX.appendChild(top);
     var h=el('h3',null,st.h);h.id='tH';TBOX.appendChild(h);st.b.split('\n\n').forEach(function(p){TBOX.appendChild(el('p',null,p))});
     var dots=el('div','t-dots');TOUR.forEach(function(_,j){var d=el('i');if(j===i)d.className='on';dots.appendChild(d)});
     var nav=el('div','t-nav');nav.appendChild(dots);var bx=el('div','t-btns');if(i>0){var pb=el('button','btn soft','Précédent');pb.type='button';pb.addEventListener('click',function(){tstep(i-1)});bx.appendChild(pb)}
     var nb=el('button','btn',st.last?'Terminer':i===0?'Commencer la visite':'Suivant');nb.type='button';nb.addEventListener('click',function(){tstep(i+1)});bx.appendChild(nb);nav.appendChild(bx);TBOX.appendChild(nav);
-    TBOX.classList.toggle('mid',!tg);setTimeout(function(){if(k!==TOK)return;tplace();TBOX.classList.add('on');if(tg)TSPOT.classList.add('on');nb.focus({preventScroll:true})},tg?260:30)})}
-function tplace(){if(TI<0||!TBOX)return;var tg=TBOX._tg,W=innerWidth,H=innerHeight,mob=W<700;if(!tg){TSPOT.classList.remove('on');TBOX.style.left=TBOX.style.top='';return}
-  var r=tg.getBoundingClientRect(),p=TOUR[TI].pad||8,x=Math.max(6,r.left-p),y=Math.max(6,r.top-p),w=Math.min(W-12,r.width+2*p),hh=Math.min(H-12,r.height+2*p);
-  TSPOT.style.cssText='left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+hh+'px';if(mob){TBOX.style.left='';TBOX.style.top='';return}
-  var bw=Math.min(400,W-32),bh=TBOX.offsetHeight||260,bx,by;
-  if(y+hh+16+bh<H){by=y+hh+14;bx=Math.min(Math.max(16,x),W-bw-16)}else if(y-16-bh>0){by=y-bh-14;bx=Math.min(Math.max(16,x),W-bw-16)}
-  else if(x+w+16+bw<W){bx=x+w+14;by=Math.min(Math.max(16,y),H-bh-16)}else if(x-16-bw>0){bx=x-bw-14;by=Math.min(Math.max(16,y),H-bh-16)}else{bx=W-bw-20;by=H-bh-20}
-  TBOX.style.left=bx+'px';TBOX.style.top=by+'px'}
+    TBOX.classList.toggle('mid',!tg);
+    if(tg){var R=tg.getBoundingClientRect(),mob=innerWidth<700,hdr=mob?150:96,bh=TBOX.offsetHeight||260,free=mob?innerHeight-hdr-bh-34:innerHeight-hdr-40,fx=getComputedStyle(tg).position==='fixed'||tg.closest('.top')||tg.closest('#fab')||tg.id==='fab';
+      if(st.top||fx)window.scrollTo(0,0);else if(R.height>free)window.scrollTo(0,Math.max(0,R.top+scrollY-hdr-14));else window.scrollTo(0,Math.max(0,R.top+scrollY-hdr-(free-R.height)/2))}
+    setTimeout(function(){if(k!==TOK)return;tplace();TBOX.classList.add('on');if(tg)TSPOT.classList.add('on');nb.focus({preventScroll:true})},tg?280:30)})}
+function tplace(){if(TI<0||!TBOX)return;var tg=TBOX._tg,W=innerWidth,H=innerHeight,mob=W<700;if(!tg){TSPOT.classList.remove('on');TBOX.classList.remove('up');TBOX.style.left=TBOX.style.top='';return}
+  var r=tg.getBoundingClientRect(),p=TOUR[TI].pad||8,x=Math.max(6,r.left-p),y=Math.max(6,r.top-p),x2=Math.min(W-6,r.right+p),y2=Math.min(H-6,r.bottom+p),g=14,bw=TBOX.offsetWidth||Math.min(400,W-32),bh=TBOX.offsetHeight||260,bx,by;
+  if(r.bottom<8||r.top>H-8||r.right<0||r.left>W){TSPOT.style.opacity='0';TBOX.classList.remove('up');if(!mob){TBOX.style.left=(W-bw-20)+'px';TBOX.style.top=(H-bh-20)+'px'}return}TSPOT.style.opacity='';
+  if(mob){TBOX.style.left='';TBOX.style.top='';var bt=H-12-bh,low=y>=bt-30||(y2>bt&&(y2-y)<H*.3&&y>H*.42);TBOX.classList.toggle('up',low);if(low){y=Math.max(y,12+bh+10)}else{y2=Math.min(y2,bt-10)}}
+  else{TBOX.classList.remove('up');
+    if(y2+g+bh<=H-10){by=y2+g;bx=Math.min(Math.max(16,x),W-bw-16)}else if(y-g-bh>=10){by=y-g-bh;bx=Math.min(Math.max(16,x),W-bw-16)}
+    else if(x2+g+bw<=W-10){bx=x2+g;by=Math.min(Math.max(16,y),H-bh-16)}else if(x-g-bw>=10){bx=x-g-bw;by=Math.min(Math.max(16,y),H-bh-16)}
+    else{bx=W-bw-20;by=H-bh-20;y2=Math.min(y2,by-g)}
+    bx=Math.min(Math.max(10,bx),W-bw-10);by=Math.min(Math.max(10,by),H-bh-10);TBOX.style.left=bx+'px';TBOX.style.top=by+'px'}
+  var w=Math.max(24,x2-x),hh=Math.max(24,y2-y);TSPOT.style.left=x+'px';TSPOT.style.top=y+'px';TSPOT.style.width=w+'px';TSPOT.style.height=hh+'px'}
 (function(){var b=document.getElementById('tourBtn');if(b)b.addEventListener('click',tourStart);var seen=0;try{seen=localStorage.getItem('neural.demo.tour')}catch(e){}if(!seen)setTimeout(tourStart,900)})();
 
 })();
